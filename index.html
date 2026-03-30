@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Apartments — Premium Short-Term Rentals</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f4ef;
+    --ink: #1a1714;
+    --warm: #c8a96e;
+    --warm-light: #e8d9bc;
+    --muted: #7a7066;
+    --card-bg: #ffffff;
+    --border: #e2dbd0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); font-size: 15px; line-height: 1.6; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 100; background: var(--cream); border-bottom: 1px solid var(--border); padding: 0 48px; display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; }
+  .logo span { color: var(--warm); }
+  nav ul { list-style: none; display: flex; gap: 36px; }
+  nav ul li a { text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  nav ul li a:hover { color: var(--ink); }
+  .nav-cta { background: var(--ink); color: var(--cream) !important; padding: 9px 22px; border-radius: 2px; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--warm) !important; color: var(--ink) !important; }
+
+  /* HERO */
+  .hero { padding: 100px 48px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; max-width: 1280px; margin: 0 auto; }
+  .hero-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--warm); font-weight: 500; margin-bottom: 20px; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: 62px; font-weight: 300; line-height: 1.1; margin-bottom: 24px; }
+  .hero h1 em { font-style: italic; color: var(--warm); }
+  .hero p { color: var(--muted); font-size: 16px; max-width: 420px; margin-bottom: 40px; line-height: 1.7; }
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+  .btn-primary { background: var(--ink); color: var(--cream); padding: 14px 32px; border-radius: 2px; font-size: 13px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+  .btn-primary:hover { background: var(--warm); color: var(--ink); }
+  .btn-ghost { color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: color 0.2s; }
+  .btn-ghost:hover { color: var(--ink); }
+  .btn-ghost::after { content: '→'; }
+  .hero-image { position: relative; height: 520px; border-radius: 4px; overflow: hidden; }
+  .hero-image img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-image-badge { position: absolute; bottom: 24px; left: 24px; background: rgba(247,244,239,0.95); padding: 14px 20px; border-radius: 3px; display: flex; align-items: center; gap: 12px; }
+  .hero-image-badge .num { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; color: var(--warm); }
+  .hero-image-badge .txt { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  /* TRUST BAR */
+  .trust-bar { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 24px 48px; display: flex; justify-content: center; gap: 80px; background: var(--card-bg); }
+  .trust-item { text-align: center; }
+  .trust-item .val { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: var(--ink); display: block; }
+  .trust-item .lbl { font-size: 12px; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* SECTION */
+  .section { max-width: 1280px; margin: 0 auto; padding: 80px 48px; }
+  .section-header { margin-bottom: 48px; }
+  .section-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--warm); font-weight: 500; margin-bottom: 12px; display: block; }
+  .section-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; line-height: 1.15; }
+  .section-header h2 em { font-style: italic; color: var(--warm); }
+
+  /* CITY TABS */
+  .city-tabs { display: flex; gap: 8px; }
+  .city-tab { padding: 9px 20px; border-radius: 2px; border: 1px solid var(--border); background: var(--card-bg); color: var(--muted); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .city-tab:hover { border-color: var(--warm); color: var(--ink); }
+  .city-tab.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+  /* LISTINGS */
+  .listings { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .listing-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; transition: box-shadow 0.3s, transform 0.3s, opacity 0.3s; cursor: pointer; }
+  .listing-card:hover { box-shadow: 0 20px 60px rgba(26,23,20,0.1); transform: translateY(-4px); }
+  .listing-card.hidden { display: none; }
+  .listing-img { position: relative; height: 260px; overflow: hidden; }
+  .listing-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .listing-card:hover .listing-img img { transform: scale(1.04); }
+  .listing-tag { position: absolute; top: 16px; left: 16px; background: var(--warm); color: var(--ink); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 2px; }
+  .listing-fav { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; background: rgba(247,244,239,0.9); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .listing-body { padding: 24px 24px 20px; }
+  .listing-location { font-size: 12px; color: var(--warm); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; margin-bottom: 8px; }
+  .listing-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; line-height: 1.2; margin-bottom: 10px; }
+  .listing-desc { color: var(--muted); font-size: 13px; margin-bottom: 16px; line-height: 1.6; }
+  .listing-features { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .feat { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+  .feat-icon { font-size: 13px; }
+  .listing-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 18px; }
+  .price .amount { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--ink); }
+  .price .period { font-size: 13px; color: var(--muted); }
+  .rating { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+  .stars { color: var(--warm); font-size: 11px; }
+  .btn-book { background: var(--ink); color: var(--cream); padding: 10px 20px; border-radius: 2px; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s; display: inline-block; }
+  .btn-book:hover { background: var(--warm); color: var(--ink); }
+
+  /* BOOKING SECTION */
+  .booking-section { background: var(--ink); padding: 80px 0; }
+  .booking-inner { max-width: 1280px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .booking-left .section-label { color: var(--warm); }
+  .booking-left h2 { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; color: var(--cream); line-height: 1.15; margin-bottom: 20px; }
+  .booking-left h2 em { font-style: italic; color: var(--warm); }
+  .booking-left p { color: #9a9087; font-size: 15px; line-height: 1.7; margin-bottom: 32px; }
+  .apartment-mini { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 16px; display: flex; gap: 14px; align-items: center; margin-bottom: 12px; transition: border-color 0.2s; }
+  .apartment-mini.selected { border-color: var(--warm); }
+  .apartment-mini img { width: 64px; height: 50px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
+  .apt-mini-info h4 { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--cream); font-weight: 400; }
+  .apt-mini-info span { font-size: 11px; color: #9a9087; }
+  .apt-mini-price { margin-left: auto; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--warm); white-space: nowrap; }
+  .apt-mini-price span { display: block; font-family: 'DM Sans', sans-serif; font-size: 11px; color: #9a9087; text-align: right; font-weight: 400; }
+
+  /* BOOKING FORM */
+  .booking-form { background: var(--card-bg); border-radius: 4px; padding: 36px; }
+  .form-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 0; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+  .form-group input, .form-group select { width: 100%; padding: 11px 13px; border: 1px solid var(--border); border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--ink); background: var(--cream); outline: none; transition: border-color 0.2s; appearance: none; }
+  .form-group input:focus, .form-group select:focus { border-color: var(--warm); }
+  .phone-input-wrap { display: flex; gap: 0; }
+  .phone-prefix { padding: 11px 12px; border: 1px solid var(--border); border-right: none; border-radius: 2px 0 0 2px; background: var(--warm-light); font-size: 13px; color: var(--muted); display: flex; align-items: center; white-space: nowrap; }
+  .phone-input-wrap input { border-radius: 0 2px 2px 0; }
+  .form-summary { background: var(--cream); border-radius: 3px; padding: 16px; margin: 16px 0; }
+  .sum-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); padding: 4px 0; }
+  .sum-row.total { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 10px; font-weight: 500; color: var(--ink); font-size: 15px; }
+  .sum-row.total span:last-child { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; }
+  .upload-box {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; border: 1.5px dashed var(--warm);
+    border-radius: 3px; background: rgba(200,169,110,0.05);
+    cursor: pointer; transition: background 0.2s;
+  }
+  .upload-box:hover { background: rgba(200,169,110,0.1); }
+  .upload-icon { font-size: 20px; flex-shrink: 0; }
+  .upload-info { flex: 1; }
+  .upload-filename { display: block; font-size: 13px; font-weight: 500; color: var(--ink); }
+  .upload-meta { font-size: 11px; color: var(--muted); }
+  .upload-check { font-size: 16px; color: #4caf50; flex-shrink: 0; }
+  .btn-book-full { width: 100%; padding: 15px; background: var(--warm); color: var(--ink); border: none; border-radius: 2px; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; transition: background 0.2s; }
+  .btn-book-full:hover { background: var(--ink); color: var(--cream); }
+  .form-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
+
+  /* STEPS */
+  .steps { display: flex; gap: 0; margin-bottom: 24px; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
+  .step { flex: 1; padding: 10px 14px; text-align: center; font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: var(--cream); border-right: 1px solid var(--border); transition: all 0.3s; }
+  .step:last-child { border-right: none; }
+  .step.active { background: var(--warm); color: var(--ink); }
+  .step.done { background: var(--ink); color: var(--cream); }
+
+  /* CONFIRMATION */
+  .confirmation { display: none; text-align: center; padding: 32px 16px; }
+  .confirmation.active { display: block; }
+  .confirmation-icon { font-size: 48px; margin-bottom: 14px; }
+  .confirmation h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; margin-bottom: 10px; }
+  .confirmation p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+  .conf-details { background: var(--cream); border-radius: 3px; padding: 18px; text-align: left; margin-bottom: 18px; }
+  .conf-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .conf-row:last-child { border-bottom: none; }
+  .conf-row span:first-child { color: var(--muted); }
+  .conf-row span:last-child { font-weight: 500; }
+  .conf-ref { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--warm); }
+
+  /* FEATURES */
+  .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .feature-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 4px; padding: 28px 24px; }
+  .feature-icon { font-size: 28px; margin-bottom: 16px; }
+  .feature-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; margin-bottom: 8px; }
+  .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* FOOTER */
+  footer { background: var(--ink); color: #9a9087; padding: 48px; display: flex; align-items: center; justify-content: space-between; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--cream); }
+  .footer-logo span { color: var(--warm); }
+  footer p { font-size: 13px; }
+
+  /* PHONE OVERLAY — centred modal, decoupled */
+  .phone-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .phone-overlay::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(10,8,6,0.6);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    opacity: 0; transition: opacity 0.5s; pointer-events: none;
+  }
+  .phone-overlay.active { pointer-events: all; }
+  .phone-overlay.active::before { opacity: 1; }
+  .phone-wrap {
+    position: relative; z-index: 1;
+    transform: translateY(60px) scale(0.88);
+    opacity: 0;
+    transition: transform 0.65s cubic-bezier(0.22,1,0.36,1), opacity 0.5s;
+    filter: drop-shadow(0 48px 80px rgba(0,0,0,0.7));
+  }
+  .phone-wrap.visible { transform: translateY(0) scale(1); opacity: 1; }
+  .phone {
+    width: 310px;
+    background: linear-gradient(170deg, #2a2a2a 0%, #080808 60%, #111 100%);
+    border-radius: 54px; padding: 14px; position: relative;
+    border: 1px solid #3a3a3a;
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,0.06),
+      inset 0 1px 0 rgba(255,255,255,0.1),
+      0 0 0 1.5px #000,
+      0 70px 120px rgba(0,0,0,0.9),
+      0 20px 40px rgba(0,0,0,0.5);
+  }
+  /* volume buttons left */
+  .phone::before {
+    content: ''; position: absolute; left: -3.5px; top: 110px;
+    width: 3px; height: 28px; background: #2e2e2e;
+    border-radius: 2px 0 0 2px;
+    box-shadow: 0 40px 0 #2e2e2e;
+  }
+  /* power button right */
+  .phone::after {
+    content: ''; position: absolute; right: -3.5px; top: 130px;
+    width: 3px; height: 62px; background: #2e2e2e;
+    border-radius: 0 2px 2px 0;
+  }
+  .phone-screen { background: #000; border-radius: 42px; overflow: hidden; display: flex; flex-direction: column; min-height: 680px; }
+  /* Dynamic Island — pill shaped cutout */
+  .phone-island { display: flex; justify-content: center; align-items: flex-start; padding: 12px 0 0; background: #000; height: 42px; }
+  .island-pill {
+    width: 126px; height: 34px;
+    background: #000;
+    border-radius: 20px;
+    border: 1.5px solid #1c1c1c;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.04);
+  }
+  .island-cam {
+    width: 11px; height: 11px; background: #0d1a2a;
+    border-radius: 50%; border: 2px solid #0a0a0a;
+    box-shadow: 0 0 4px rgba(10,80,180,0.4);
+  }
+  .island-dot { width: 7px; height: 7px; background: #1c3a5c; border-radius: 50%; }
+  .phone-status { display: flex; justify-content: space-between; align-items: center; padding: 4px 24px 6px; background: #000; }
+  .phone-status .time { font-size: 16px; font-weight: 700; letter-spacing: -0.5px; color: #fff; }
+  .phone-status .icons { display: flex; gap: 6px; align-items: center; }
+  .status-signal { display: flex; gap: 2px; align-items: flex-end; height: 12px; }
+  .status-signal span { width: 3px; background: #fff; border-radius: 1px; }
+  .status-signal span:nth-child(1) { height: 4px; }
+  .status-signal span:nth-child(2) { height: 7px; }
+  .status-signal span:nth-child(3) { height: 10px; }
+  .status-signal span:nth-child(4) { height: 12px; }
+  .status-wifi { font-size: 12px; color: #fff; }
+  .status-battery { display: flex; align-items: center; gap: 1px; }
+  .battery-body { width: 22px; height: 12px; border: 1.5px solid rgba(255,255,255,0.5); border-radius: 3px; padding: 1.5px; display: flex; align-items: center; }
+  .battery-fill { height: 100%; width: 75%; background: #fff; border-radius: 1px; }
+  .battery-tip { width: 2px; height: 5px; background: rgba(255,255,255,0.5); border-radius: 0 1px 1px 0; }
+  .phone-sms-header { padding: 10px 16px 12px; display: flex; align-items: center; gap: 10px; background: #1c1c1e; border-bottom: 1px solid #2c2c2e; }
+  .sms-from-name { display: flex; align-items: center; gap: 4px; }
+  .sms-back { color: #0a84ff; font-size: 13px; font-weight: 500; }
+  .sms-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--warm), #8b5e2a); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: white; font-family: 'DM Sans', sans-serif; flex-shrink: 0; }
+  .sms-from { flex: 1; }
+  .sms-from strong { display: block; color: #ffffff; font-size: 13px; font-weight: 600; }
+  .sms-from span { color: #8e8e93; font-size: 11px; }
+  .sms-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; background: #000; min-height: 440px; justify-content: flex-start; }
+  .sms-bubble { background: #1c1c1e; border-radius: 18px 18px 18px 4px; padding: 12px 14px; max-width: 92%; color: #fff; font-size: 13px; line-height: 1.55; opacity: 0; transform: translateY(12px); transition: opacity 0.5s, transform 0.5s; }
+  .sms-bubble.shown { opacity: 1; transform: translateY(0); }
+  .sms-bubble strong { color: var(--warm); display: block; margin-bottom: 4px; font-size: 13px; }
+  .sms-bubble .ref { display: inline-block; background: rgba(200,169,110,0.15); color: var(--warm); padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-top: 6px; }
+  .sms-typing { display: flex; align-items: center; gap: 4px; padding: 10px 14px; background: #1c1c1e; border-radius: 18px; width: 54px; opacity: 0; transition: opacity 0.3s; }
+  .sms-typing.shown { opacity: 1; }
+  .sms-typing2 { display: flex; align-items: center; gap: 4px; padding: 10px 14px; background: #1c1c1e; border-radius: 18px; width: 54px; opacity: 0; transition: opacity 0.3s; margin-top: 2px; }
+  .sms-typing2.shown { opacity: 1; }
+  .sms-typing3 { display: flex; align-items: center; gap: 4px; padding: 10px 14px; background: #1c1c1e; border-radius: 18px; width: 54px; opacity: 0; transition: opacity 0.3s; margin-top: 2px; }
+  .sms-typing3.shown { opacity: 1; }
+  .dot { width: 7px; height: 7px; background: #636366; border-radius: 50%; animation: bounce 1.2s infinite ease-in-out; }
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce { 0%,80%,100% { transform: translateY(0); } 40% { transform: translateY(-6px); } }
+  .sms-payment-box { background: rgba(200,169,110,0.1); border: 1px solid rgba(200,169,110,0.28); border-radius: 10px; padding: 12px; margin: 8px 0 4px; display: flex; flex-direction: column; gap: 3px; }
+  .sms-pay-amount { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--warm); line-height: 1.1; }
+  .sms-pay-due { font-size: 11px; color: #8e8e93; margin-bottom: 4px; }
+  .sms-pay-link { display: block; background: var(--warm); color: #1a1714; text-align: center; padding: 8px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; text-decoration: none; }
+  .phone-dismiss {
+    position: absolute;
+    top: calc(50% - 280px); left: calc(50% + 168px);
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.14); backdrop-filter: blur(8px);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 14px; color: #fff;
+    border: 1px solid rgba(255,255,255,0.18); transition: background 0.2s;
+  }
+  .phone-dismiss:hover { background: rgba(255,255,255,0.24); }
+  .phone-home-bar { height: 5px; width: 130px; background: rgba(255,255,255,0.25); border-radius: 4px; margin: 8px auto 10px; }
+  /* sender labels */
+  .sms-sender {
+    font-size: 10px; color: #636366; margin-top: -6px; margin-bottom: 2px;
+    padding-left: 4px; letter-spacing: 0.03em;
+  }
+  .sms-sender.outgoing { text-align: right; padding-right: 4px; padding-left: 0; color: #4a8aff; }
+  .rocky-badge {
+    display: inline-block; background: rgba(10,132,255,0.2);
+    color: #0a84ff; font-size: 9px; font-weight: 700;
+    padding: 1px 5px; border-radius: 4px; letter-spacing: 0.05em;
+    text-transform: uppercase; vertical-align: middle; margin-left: 3px;
+  }
+  /* outgoing bubble (tenant) */
+  .sms-outgoing {
+    background: #0a84ff !important;
+    border-radius: 18px 18px 4px 18px !important;
+    align-self: flex-end;
+    color: #fff !important;
+    max-width: 82% !important;
+  }
+  /* input bar at bottom of phone */
+  .sms-input-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px 12px; background: #1c1c1e;
+    border-top: 1px solid #2c2c2e;
+  }
+  .sms-input-field {
+    flex: 1; background: #2c2c2e; border: none;
+    border-radius: 18px; padding: 8px 14px;
+    color: #fff; font-size: 13px;
+    font-family: 'DM Sans', sans-serif; outline: none;
+  }
+  .sms-input-field::placeholder { color: #636366; }
+  .sms-send-btn {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #0a84ff; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: white; flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .sms-send-btn:hover { background: #0070d8; }
+  /* chat step button */
+  .chat-step-btn {
+    width: 100%; margin-top: 10px; padding: 10px;
+    background: rgba(10,132,255,0.15); border: 1px solid rgba(10,132,255,0.3);
+    border-radius: 8px; color: #0a84ff; font-size: 12px;
+    font-family: 'DM Sans', sans-serif; cursor: pointer;
+    transition: background 0.2s; display: none;
+  }
+  .chat-step-btn.visible { display: block; }
+  .chat-step-btn:hover { background: rgba(10,132,255,0.25); }
+
+  /* PUSH BADGE */
+  .push-badge { position: fixed; top: 80px; right: 32px; background: #1c1c1e; border: 1px solid #3a3a3c; border-radius: 14px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; z-index: 300; transform: translateY(-20px); opacity: 0; transition: all 0.5s cubic-bezier(0.22,1,0.36,1); box-shadow: 0 8px 30px rgba(0,0,0,0.4); max-width: 300px; pointer-events: none; }
+  .push-badge.visible { transform: translateY(0); opacity: 1; }
+  .push-badge.hidden { transform: translateY(-20px); opacity: 0; }
+  .push-icon { width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, var(--warm), #8b5e2a); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .push-text strong { display: block; color: #fff; font-size: 13px; }
+  .push-text span { color: #8e8e93; font-size: 12px; }
+
+  /* CHECKOUT PROGRESS */
+  .checkout-progress { display:flex; align-items:center; margin-bottom:28px; }
+  .cp-step { display:flex; align-items:center; gap:8px; }
+  .cp-num { width:28px; height:28px; border-radius:50%; background:var(--border); color:var(--muted); font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; transition:all 0.3s; flex-shrink:0; }
+  .cp-step span { font-size:12px; font-weight:500; color:var(--muted); letter-spacing:0.03em; white-space:nowrap; transition:color 0.3s; }
+  .cp-step.active .cp-num { background:var(--warm); color:var(--ink); }
+  .cp-step.active span { color:var(--ink); }
+  .cp-step.done .cp-num { background:var(--ink); color:var(--cream); }
+  .cp-step.done span { color:var(--ink); }
+  .cp-line { flex:1; height:1px; background:var(--border); margin:0 10px; transition:background 0.3s; }
+  .cp-line.done { background:var(--ink); }
+
+  /* ID REVIEW CARD */
+  .id-review-card { display:flex; align-items:center; gap:14px; background:rgba(200,169,110,0.07); border:1px solid rgba(200,169,110,0.25); border-radius:6px; padding:16px; }
+  .id-review-icon { font-size:28px; flex-shrink:0; }
+  .id-review-info { flex:1; }
+  .id-review-info strong { display:block; font-size:15px; font-weight:600; margin-bottom:4px; }
+  .id-review-info span { display:block; font-size:12px; color:var(--muted); }
+  .id-review-status { background:#e8f5e9; color:#2e7d32; font-size:11px; font-weight:600; padding:4px 10px; border-radius:20px; white-space:nowrap; }
+
+  /* UPLOAD */
+  .upload-box { display:flex; align-items:center; gap:12px; padding:13px 14px; border:1.5px dashed var(--border); border-radius:3px; background:var(--cream); cursor:pointer; transition:all 0.2s; }
+  .upload-box.uploaded { border-color:var(--warm); background:rgba(200,169,110,0.06); }
+  .upload-box.upload-empty:hover { border-color:var(--warm); background:rgba(200,169,110,0.04); }
+  .upload-icon { font-size:20px; flex-shrink:0; }
+  .upload-info { flex:1; }
+  .upload-filename { display:block; font-size:13px; font-weight:500; color:var(--ink); }
+  .upload-meta { font-size:11px; color:var(--muted); }
+  .upload-check { font-size:18px; color:#4caf50; flex-shrink:0; }
+
+  /* ID CONSENT */
+  .id-consent { display:flex; gap:10px; align-items:flex-start; margin:16px 0; }
+  .id-consent input { margin-top:3px; accent-color:var(--warm); flex-shrink:0; }
+
+  /* CHECKOUT NAV */
+  .checkout-nav { display:flex; gap:12px; align-items:center; }
+  .btn-back { padding:13px 18px; background:transparent; border:1px solid var(--border); border-radius:2px; font-family:'DM Sans',sans-serif; font-size:13px; color:var(--muted); cursor:pointer; transition:all 0.2s; white-space:nowrap; }
+  .btn-back:hover { border-color:var(--ink); color:var(--ink); }
+
+  /* PAYMENT */
+  .pay-summary-bar { background:var(--ink); color:var(--cream); border-radius:4px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .pay-summary-bar span:first-child { font-size:14px; opacity:0.8; }
+  .pay-total-amt { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:600; color:var(--warm); }
+  .payment-methods { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+  .pay-method { flex:1; min-width:90px; padding:10px 12px; border:1.5px solid var(--border); border-radius:4px; font-size:13px; font-weight:500; cursor:pointer; text-align:center; transition:all 0.2s; background:var(--card-bg); color:var(--muted); white-space:nowrap; }
+  .pay-method:hover { border-color:var(--warm); color:var(--ink); }
+  .pay-method.active { border-color:var(--warm); background:rgba(200,169,110,0.08); color:var(--ink); }
+  .pay-method-icon { margin-right:4px; }
+  .card-input-wrap { position:relative; }
+  .card-input-wrap input { padding-right:50px; }
+  .card-brand { position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:11px; font-weight:700; color:var(--warm); letter-spacing:0.05em; }
+  .card-logos { display:flex; gap:6px; margin-top:10px; }
+  .card-logo { padding:4px 10px; border:1px solid var(--border); border-radius:3px; font-size:10px; font-weight:700; letter-spacing:0.08em; color:var(--muted); }
+  .card-logo.visa { color:#1a1f71; }
+  .card-logo.mc { color:#eb001b; }
+  .card-logo.amex { color:#007bc1; }
+  .btn-pay { flex:1; padding:14px 20px; background:var(--warm); color:var(--ink); border:none; border-radius:2px; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.05em; transition:background 0.2s; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .btn-pay:hover { background:var(--ink); color:var(--cream); }
+  .btn-pay span { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:600; }
+
+  /* CHECKOUT SLIDE ANIMATION */
+  @keyframes slideInRight { from { opacity:0; transform:translateX(24px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes slideInLeft  { from { opacity:0; transform:translateX(-24px); } to { opacity:1; transform:translateX(0); } }
+  .slide-in-right { animation: slideInRight 0.35s ease both; }
+  .slide-in-left  { animation: slideInLeft  0.35s ease both; }
+
+  /* SMS TYPING ANIMATION */
+  @keyframes typeChar {
+    from { opacity:0; }
+    to   { opacity:1; }
+  }
+  .sms-typing-text {
+    display:inline-block;
+    color:#636366;
+    font-size:12px;
+    font-style:italic;
+    margin-left:4px;
+  }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero, .trust-bar, .listing-card, .feature-card { animation: fadeUp 0.7s ease both; }
+  .listing-card:nth-child(2) { animation-delay: 0.1s; }
+  .listing-card:nth-child(3) { animation-delay: 0.15s; }
+  .listing-card:nth-child(4) { animation-delay: 0.2s; }
+  .feature-card:nth-child(2) { animation-delay: 0.1s; }
+  .feature-card:nth-child(3) { animation-delay: 0.2s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Rock<span>Apartments</span></a>
+  <ul>
+    <li><a href="#">Studios</a></li>
+    <li><a href="#">How It Works</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#book" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div>
+    <p class="hero-label">Premium Short-Term Studios</p>
+    <h1>Live well,<br>wherever you <em>are</em></h1>
+    <p>Fully furnished studios in Amsterdam and Madrid — available for 1 to 12 months. Move-in ready, with everything you need from day one.</p>
+    <div class="hero-actions">
+      <a href="#apartments" class="btn-primary">Browse Studios</a>
+      <a href="#book" class="btn-ghost">Book a Stay</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80" alt="Premium studio interior" />
+    <div class="hero-image-badge">
+      <span class="num">4</span>
+      <div class="txt">Studios<br>available now</div>
+    </div>
+  </div>
+</div>
+
+<div class="trust-bar">
+  <div class="trust-item"><span class="val">4.9★</span><span class="lbl">Average Rating</span></div>
+  <div class="trust-item"><span class="val">2,400+</span><span class="lbl">Happy Tenants</span></div>
+  <div class="trust-item"><span class="val">24h</span><span class="lbl">Move-In Ready</span></div>
+  <div class="trust-item"><span class="val">0 Fees</span><span class="lbl">No Hidden Costs</span></div>
+</div>
+
+<!-- LISTINGS -->
+<div class="section" id="apartments">
+  <div class="section-header" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:36px;">
+    <div>
+      <span class="section-label">Available Now</span>
+      <h2>Hand-picked <em>studios</em><br>for discerning tenants</h2>
+    </div>
+    <div class="city-tabs">
+      <button class="city-tab active" onclick="filterCity('all',this)">All Cities</button>
+      <button class="city-tab" onclick="filterCity('amsterdam',this)">🇳🇱 Amsterdam</button>
+      <button class="city-tab" onclick="filterCity('spain',this)">🇪🇸 Madrid</button>
+    </div>
+  </div>
+
+  <div class="listings" id="listings-grid">
+
+    <div class="listing-card" data-city="amsterdam">
+      <div class="listing-img">
+        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80" alt="Jordaan Studio" />
+        <span class="listing-tag">Amsterdam</span>
+        <span class="listing-fav">♡</span>
+      </div>
+      <div class="listing-body">
+        <p class="listing-location">📍 Jordaan, Amsterdam</p>
+        <h3>The Jordaan Studio — Canal-side Flat</h3>
+        <p class="listing-desc">Charming open-plan studio in Amsterdam's most beloved neighbourhood. Original canal house details meet modern comfort — exposed beams, a fully equipped kitchen, and a canal-facing terrace.</p>
+        <div class="listing-features">
+          <span class="feat"><span class="feat-icon">🛏</span> Studio</span>
+          <span class="feat"><span class="feat-icon">🚿</span> 1 Bath</span>
+          <span class="feat"><span class="feat-icon">📐</span> 48 m²</span>
+          <span class="feat"><span class="feat-icon">🌊</span> Canal View</span>
+        </div>
+        <div class="listing-footer">
+          <div class="price">
+            <span class="amount">€2,100</span><span class="period"> / month</span>
+            <div class="rating"><span class="stars">★★★★★</span> 4.9 (44 reviews)</div>
+          </div>
+          <a href="#book" class="btn-book" onclick="preselectApt('ams-jordaan')">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="listing-card" data-city="amsterdam">
+      <div class="listing-img">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80" alt="De Pijp Studio" />
+        <span class="listing-tag">Amsterdam</span>
+        <span class="listing-fav">♡</span>
+      </div>
+      <div class="listing-body">
+        <p class="listing-location">📍 De Pijp, Amsterdam</p>
+        <h3>De Pijp Loft — Design District</h3>
+        <p class="listing-desc">Bright and airy loft in Amsterdam's vibrant De Pijp neighbourhood. Steps from the Albert Cuyp Market and tram links. Dedicated workspace and high-speed fibre included.</p>
+        <div class="listing-features">
+          <span class="feat"><span class="feat-icon">🛏</span> Studio</span>
+          <span class="feat"><span class="feat-icon">🚿</span> 1 Bath</span>
+          <span class="feat"><span class="feat-icon">📐</span> 55 m²</span>
+          <span class="feat"><span class="feat-icon">🌆</span> City View</span>
+        </div>
+        <div class="listing-footer">
+          <div class="price">
+            <span class="amount">€1,950</span><span class="period"> / month</span>
+            <div class="rating"><span class="stars">★★★★★</span> 4.8 (31 reviews)</div>
+          </div>
+          <a href="#book" class="btn-book" onclick="preselectApt('ams-depijp')">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="listing-card" data-city="spain">
+      <div class="listing-img">
+        <img src="https://images.unsplash.com/photo-1502672023488-70e25813eb80?w=800&q=80" alt="Retiro Studio" />
+        <span class="listing-tag">Madrid</span>
+        <span class="listing-fav">♡</span>
+      </div>
+      <div class="listing-body">
+        <p class="listing-location">📍 Retiro, Madrid</p>
+        <h3>Retiro Park Studio — Garden Views</h3>
+        <p class="listing-desc">Elegant studio apartment facing the greenery of Retiro Park. Classic Madrid architecture with modern interiors, a fully equipped kitchen, and a private terrace. Quiet, prestigious, and central.</p>
+        <div class="listing-features">
+          <span class="feat"><span class="feat-icon">🛏</span> Studio</span>
+          <span class="feat"><span class="feat-icon">🚿</span> 1 Bath</span>
+          <span class="feat"><span class="feat-icon">📐</span> 53 m²</span>
+          <span class="feat"><span class="feat-icon">🌳</span> Park View</span>
+        </div>
+        <div class="listing-footer">
+          <div class="price">
+            <span class="amount">€1,800</span><span class="period"> / month</span>
+            <div class="rating"><span class="stars">★★★★★</span> 4.8 (23 reviews)</div>
+          </div>
+          <a href="#book" class="btn-book" onclick="preselectApt('mad-retiro')">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="listing-card" data-city="spain">
+      <div class="listing-img">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80" alt="Madrid Studio" />
+        <span class="listing-tag">Madrid</span>
+        <span class="listing-fav">♡</span>
+      </div>
+      <div class="listing-body">
+        <p class="listing-location">📍 Malasaña, Madrid</p>
+        <h3>Malasaña Studio — Creative Hub</h3>
+        <p class="listing-desc">Sleek modern studio in Madrid's hippest barrio. Floor-to-ceiling windows, polished concrete, and a private balcony. Surrounded by independent cafés, galleries, and nightlife. Bills included.</p>
+        <div class="listing-features">
+          <span class="feat"><span class="feat-icon">🛏</span> Studio</span>
+          <span class="feat"><span class="feat-icon">🚿</span> 1 Bath</span>
+          <span class="feat"><span class="feat-icon">📐</span> 46 m²</span>
+          <span class="feat"><span class="feat-icon">🌇</span> Balcony</span>
+        </div>
+        <div class="listing-footer">
+          <div class="price">
+            <span class="amount">€1,650</span><span class="period"> / month</span>
+            <div class="rating"><span class="stars">★★★★★</span> 4.9 (19 reviews)</div>
+          </div>
+          <a href="#book" class="btn-book" onclick="preselectApt('mad-malasana')">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="listing-card" data-city="amsterdam">
+      <div class="listing-img">
+        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80" alt="Rotterdam Studio" />
+        <span class="listing-tag">Rotterdam</span>
+        <span class="listing-fav">♡</span>
+      </div>
+      <div class="listing-body">
+        <p class="listing-location">📍 Goudsesingel, Rotterdam</p>
+        <h3>Goudsesingel 21B — Canal Studio</h3>
+        <p class="listing-desc">A sleek, modern studio on Rotterdam's iconic Goudsesingel canal. Bright interiors, a fully equipped kitchen, and a private terrace overlooking the water. Minutes from Centraal Station.</p>
+        <div class="listing-features">
+          <span class="feat"><span class="feat-icon">🛏</span> Studio</span>
+          <span class="feat"><span class="feat-icon">🚿</span> 1 Bath</span>
+          <span class="feat"><span class="feat-icon">📐</span> 51 m²</span>
+          <span class="feat"><span class="feat-icon">🌊</span> Canal View</span>
+        </div>
+        <div class="listing-footer">
+          <div class="price">
+            <span class="amount">€1,850</span><span class="period"> / month</span>
+            <div class="rating"><span class="stars">★★★★★</span> 4.9 (16 reviews)</div>
+          </div>
+          <a href="#book" class="btn-book" onclick="preselectApt('rot-goudsesingel')">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOOKING -->
+<div class="booking-section" id="book">
+  <div class="booking-inner">
+
+    <!-- LEFT: apartment mini cards -->
+    <div class="booking-left">
+      <span class="section-label">Reserve Your Stay</span>
+      <h2>Book your studio <em>today</em></h2>
+      <p>Reserving takes less than 3 minutes. No credit check required to hold your spot — confirm within the hour.</p>
+      <div class="apartment-mini" id="mini-ams-jordaan">
+        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=200&q=80" alt="Jordaan" />
+        <div class="apt-mini-info"><h4>The Jordaan Studio</h4><span>Jordaan, Amsterdam · 48 m²</span></div>
+        <div class="apt-mini-price">€2,100<span>per month</span></div>
+      </div>
+      <div class="apartment-mini" id="mini-ams-depijp">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=200&q=80" alt="De Pijp" />
+        <div class="apt-mini-info"><h4>De Pijp Loft</h4><span>De Pijp, Amsterdam · 55 m²</span></div>
+        <div class="apt-mini-price">€1,950<span>per month</span></div>
+      </div>
+      <div class="apartment-mini" id="mini-mad-retiro">
+        <img src="https://images.unsplash.com/photo-1502672023488-70e25813eb80?w=200&q=80" alt="Retiro" />
+        <div class="apt-mini-info"><h4>Retiro Park Studio</h4><span>Retiro, Madrid · 53 m²</span></div>
+        <div class="apt-mini-price">€1,800<span>per month</span></div>
+      </div>
+      <div class="apartment-mini" id="mini-mad-malasana">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=200&q=80" alt="Malasana" />
+        <div class="apt-mini-info"><h4>Malasaña Studio</h4><span>Malasaña, Madrid · 46 m²</span></div>
+        <div class="apt-mini-price">€1,650<span>per month</span></div>
+      </div>
+      <div class="apartment-mini selected" id="mini-rot-goudsesingel">
+        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=200&q=80" alt="Rotterdam" />
+        <div class="apt-mini-info"><h4>Goudsesingel 21B</h4><span>Rotterdam, Netherlands · Studio</span></div>
+        <div class="apt-mini-price">€1,850<span>per month</span></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: checkout panel -->
+    <div class="booking-form" id="booking-form-container">
+
+      <!-- STEP PROGRESS -->
+      <div class="checkout-progress" id="checkout-progress">
+        <div class="cp-step active" id="cp1">
+          <div class="cp-num">1</div><span>Your Details</span>
+        </div>
+        <div class="cp-line"></div>
+        <div class="cp-step" id="cp2">
+          <div class="cp-num">2</div><span>ID &amp; Upload</span>
+        </div>
+        <div class="cp-line"></div>
+        <div class="cp-step" id="cp3">
+          <div class="cp-num">3</div><span>Payment</span>
+        </div>
+      </div>
+
+      <!-- ── STEP 1: Personal details ── -->
+      <div id="checkout-step-1">
+        <h3 class="form-title">Personal &amp; Rental Details</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" value="Emma" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" value="Johansson" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" value="emma.johansson@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <div class="phone-input-wrap">
+            <span class="phone-prefix">🇳🇱 +31</span>
+            <input type="tel" id="phone" value="6 12 34 56 78" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Billing Address</label>
+          <input type="text" id="billing-street" value="Prinsengracht 263" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" id="billing-city" value="Amsterdam" />
+          </div>
+          <div class="form-group">
+            <label>Postal Code</label>
+            <input type="text" id="billing-zip" value="1016 GV" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Studio</label>
+          <select id="apt-select" onchange="updateSummary()">
+            <option value="ams-jordaan">The Jordaan Studio, Amsterdam — €2,100/mo</option>
+            <option value="ams-depijp">De Pijp Loft, Amsterdam — €1,950/mo</option>
+            <option value="mad-retiro">Retiro Park Studio, Madrid — €1,800/mo</option>
+            <option value="mad-malasana">Malasaña Studio, Madrid — €1,650/mo</option>
+            <option value="rot-goudsesingel" selected>Goudsesingel 21B, Rotterdam — €1,850/mo</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Move-In Date</label>
+            <input type="date" id="move-in" value="2026-04-01" />
+          </div>
+          <div class="form-group">
+            <label>Duration</label>
+            <select id="duration" onchange="updateSummary()">
+              <option value="1">1 Month</option>
+              <option value="2">2 Months</option>
+              <option value="3">3 Months</option>
+              <option value="6">6 Months</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-summary" id="price-summary">
+          <div class="sum-row"><span>The Jordaan Studio</span><span>€2,100/mo</span></div>
+          <div class="sum-row"><span>Duration</span><span>1 month</span></div>
+          <div class="sum-row"><span>Service fee</span><span>€0</span></div>
+          <div class="sum-row total"><span>Total</span><span>€2,100</span></div>
+        </div>
+        <button class="btn-book-full" onclick="goToStep(2)">Continue to ID Upload →</button>
+        <p class="form-note">🔒 Secure checkout · No hidden fees · Free cancellation within 24h</p>
+      </div>
+
+      <!-- ── STEP 2: ID Upload ── -->
+      <div id="checkout-step-2" style="display:none;">
+        <h3 class="form-title">Identity Verification</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:24px;line-height:1.6;">We're required to verify your identity before confirming your reservation. Please upload a valid government-issued ID.</p>
+
+        <div class="id-review-card">
+          <div class="id-review-icon">🪪</div>
+          <div class="id-review-info">
+            <strong>Emma Johansson</strong>
+            <span>Date of birth: 14 March 1991</span>
+            <span>Nationality: Swedish</span>
+          </div>
+          <span class="id-review-status">Pre-verified</span>
+        </div>
+
+        <div class="form-group" style="margin-top:20px;">
+          <label>Upload Government ID</label>
+          <div class="upload-box uploaded" id="upload-box">
+            <div class="upload-icon">📄</div>
+            <div class="upload-info">
+              <span class="upload-filename">ID_Emma_Johansson.pdf</span>
+              <span class="upload-meta">Passport · PDF · 1.2 MB · Uploaded</span>
+            </div>
+            <span class="upload-check">✓</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Additional Document (optional)</label>
+          <div class="upload-box upload-empty">
+            <div class="upload-icon" style="color:var(--muted);">＋</div>
+            <div class="upload-info">
+              <span class="upload-filename" style="color:var(--muted);">Add proof of income or reference</span>
+              <span class="upload-meta">PDF, JPG or PNG · max 10 MB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="id-consent">
+          <input type="checkbox" id="id-consent-check" checked />
+          <label for="id-consent-check" style="font-size:13px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400;">I confirm the documents submitted are authentic and I consent to identity verification processing under GDPR.</label>
+        </div>
+
+        <div class="checkout-nav">
+          <button class="btn-back" onclick="goToStep(1)">← Back</button>
+          <button class="btn-book-full" style="flex:1;" onclick="goToStep(3)">Continue to Payment →</button>
+        </div>
+        <p class="form-note">🔒 Your documents are encrypted and handled under GDPR</p>
+      </div>
+
+      <!-- ── STEP 3: Payment ── -->
+      <div id="checkout-step-3" style="display:none;">
+        <h3 class="form-title">Secure Payment</h3>
+
+        <div class="pay-summary-bar" id="pay-summary-bar">
+          <span id="pay-apt-name">The Jordaan Studio</span>
+          <span class="pay-total-amt" id="pay-total-amt">€2,600</span>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:20px;">First payment includes 1 month rent + €500 refundable deposit.</p>
+
+        <div class="payment-methods">
+          <div class="pay-method active" onclick="selectPayment(this,'card')" data-method="card">
+            <span class="pay-method-icon">💳</span> Credit / Debit Card
+          </div>
+          <div class="pay-method" onclick="selectPayment(this,'ideal')" data-method="ideal">
+            <span class="pay-method-icon">🏦</span> iDEAL
+          </div>
+          <div class="pay-method" onclick="selectPayment(this,'sepa')" data-method="sepa">
+            <span class="pay-method-icon">🇪🇺</span> SEPA Transfer
+          </div>
+        </div>
+
+        <!-- Card form -->
+        <div id="pay-card-form">
+          <div class="form-group">
+            <label>Cardholder Name</label>
+            <input type="text" value="Emma Johansson" />
+          </div>
+          <div class="form-group">
+            <label>Card Number</label>
+            <div class="card-input-wrap">
+              <input type="text" value="4242  4242  4242  4242" class="card-number-field" />
+              <span class="card-brand">VISA</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry</label>
+              <input type="text" value="09 / 28" />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="password" value="•••" />
+            </div>
+          </div>
+          <div class="card-logos">
+            <span class="card-logo visa">VISA</span>
+            <span class="card-logo mc">MC</span>
+            <span class="card-logo amex">AMEX</span>
+          </div>
+        </div>
+
+        <!-- iDEAL form -->
+        <div id="pay-ideal-form" style="display:none;">
+          <div class="form-group">
+            <label>Select your bank</label>
+            <select><option>ABN AMRO</option><option>ING</option><option>Rabobank</option><option>SNS Bank</option><option>ASN Bank</option></select>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-top:8px;">You will be redirected to your bank to authorise the payment securely.</p>
+        </div>
+
+        <!-- SEPA form -->
+        <div id="pay-sepa-form" style="display:none;">
+          <div class="form-group">
+            <label>IBAN</label>
+            <input type="text" placeholder="NL91 ABNA 0417 1643 00" />
+          </div>
+          <div class="form-group">
+            <label>Account Holder</label>
+            <input type="text" value="Emma Johansson" />
+          </div>
+        </div>
+
+        <div class="checkout-nav" style="margin-top:20px;">
+          <button class="btn-back" onclick="goToStep(2)">← Back</button>
+          <button class="btn-pay" onclick="submitBooking()">Pay &amp; Confirm <span id="btn-pay-amount">€2,600</span> →</button>
+        </div>
+        <p class="form-note">🔒 Payments secured by Stripe · PCI DSS compliant</p>
+      </div>
+
+      <!-- CONFIRMATION -->
+      <div class="confirmation" id="confirmation-view">
+        <div class="confirmation-icon">🎉</div>
+        <h3>Reservation Confirmed!</h3>
+        <p>Your studio has been reserved. A confirmation SMS has been sent to your phone.</p>
+        <div class="conf-details">
+          <div class="conf-row"><span>Reservation Ref</span><span class="conf-ref">RA-2026-0847</span></div>
+          <div class="conf-row"><span>Studio</span><span id="conf-apt">The Jordaan Studio</span></div>
+          <div class="conf-row"><span>Tenant</span><span id="conf-name">Emma Johansson</span></div>
+          <div class="conf-row"><span>Phone</span><span id="conf-phone">+31 6 12 34 56 78</span></div>
+          <div class="conf-row"><span>Move-In</span><span id="conf-date">1 April 2026</span></div>
+          <div class="conf-row"><span>Duration</span><span id="conf-dur">1 month</span></div>
+          <div class="conf-row"><span>Total Charged</span><span id="conf-total" style="color:var(--warm);font-family:'Cormorant Garamond',serif;font-size:20px;">€2,600</span></div>
+        </div>
+        <button class="btn-book-full" onclick="resetForm()">Make Another Booking</button>
+      </div>
+
+    </div><!-- /booking-form -->
+  </div><!-- /booking-inner -->
+</div>
+
+<!-- FEATURES -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-label">Why Rock Apartments</span>
+    <h2>Renting made <em>effortless</em></h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🛋️</div>
+      <h4>Fully Furnished</h4>
+      <p>Every studio comes fully furnished — bring only your suitcase. Linens, kitchenware, and smart TV included.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h4>Move In Within 24h</h4>
+      <p>Reserve today and pick up your keys tomorrow. Our streamlined process means no waiting times or paperwork delays.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h4>All Bills Included</h4>
+      <p>Water, electricity, internet, and building maintenance — all covered. One flat monthly payment, no surprises.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PUSH NOTIFICATION -->
+<div class="push-badge" id="push-badge">
+  <div class="push-icon">💬</div>
+  <div class="push-text">
+    <strong>Rock Apartments</strong>
+    <span>Rocky: Your booking is confirmed! Ref GL-2026-0847</span>
+  </div>
+</div>
+
+<!-- PHONE MOCKUP -->
+<div class="phone-overlay" id="phone-overlay">
+  <button class="phone-dismiss" onclick="dismissPhone()">✕</button>
+  <div class="phone-wrap" id="phone-wrap">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="phone-island">
+          <div class="island-pill">
+            <div class="island-cam"></div>
+            <div class="island-dot"></div>
+          </div>
+        </div>
+        <div class="phone-status">
+          <span class="time">9:41</span>
+          <div class="icons">
+            <div class="status-signal"><span></span><span></span><span></span><span></span></div>
+            <span class="status-wifi">WiFi</span>
+            <div class="status-battery"><div class="battery-body"><div class="battery-fill"></div></div><div class="battery-tip"></div></div>
+          </div>
+        </div>
+        <div class="phone-sms-header">
+          <span class="sms-back">‹</span>
+          <div class="sms-avatar" style="font-size:18px;background:linear-gradient(135deg,#0a2a4a,#0a4a7a);">🤖</div>
+          <div class="sms-from">
+            <strong>Rock Apartments</strong>
+            <span>Business · now</span>
+          </div>
+        </div>
+        <div class="sms-body" id="sms-body">
+          <!-- MSG 1: typing + received -->
+          <div class="sms-typing" id="sms-typing">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+          <div class="sms-bubble" id="sms-bubble-1">
+            <strong>Request Received 📋</strong>
+            Hi <span id="sms-name">Emma</span>! Booking request received for <span id="sms-apt-name">The Jordaan Studio</span>. Move-in: <span id="sms-date">1 April 2026</span>, <span id="sms-dur">1 month</span>.<br><br>
+            Availability confirmed — finalising your reservation now.
+          </div>
+          <div class="sms-sender">Rocky · AI Agent</div>
+
+          <!-- MSG 2: typing + confirmed + payment -->
+          <div class="sms-typing2" id="sms-typing-2">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+          <div class="sms-bubble" id="sms-bubble-2">
+            <strong>Booking Confirmed ✓</strong>
+            Great news — your studio is officially reserved!<br><br>
+            Please complete payment to secure your keys:<br>
+            <div class="sms-payment-box">
+              <span class="sms-pay-amount" id="sms-total">€2,100</span>
+              <span class="sms-pay-due">Due by <span id="sms-due-date">3 April 2026</span></span>
+              <a class="sms-pay-link" href="#">Pay now → rockapartments.com/pay/GL0847</a>
+            </div>
+            <span class="ref">Ref: GL-2026-0847</span>
+          </div>
+          <div class="sms-sender">Rocky · AI Agent</div>
+
+          <!-- MSG 3: tenant reply (right-aligned) -->
+          <div class="sms-bubble sms-outgoing" id="sms-bubble-3">
+            Why do I have to pay more than the monthly rent?
+          </div>
+          <div class="sms-sender outgoing">Emma Johansson</div>
+
+          <!-- MSG 4: typing + GL answer -->
+          <div class="sms-typing sms-typing3" id="sms-typing-3">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+          <div class="sms-bubble" id="sms-bubble-4">
+            In your first payment we always include the deposit, which is <strong style="color:var(--warm);display:inline;">€500</strong> for your chosen apartment. This is fully refundable at the end of your stay. 🏠
+          </div>
+          <div class="sms-sender" id="sms-sender-4" style="opacity:0;transition:opacity 0.4s;">Rocky · AI Agent</div>
+        </div>
+        <div class="sms-input-bar">
+          <input class="sms-input-field" id="sms-input" placeholder="iMessage" readonly />
+          <button class="sms-send-btn" onclick="triggerReply()">↑</button>
+        </div>
+        <button class="chat-step-btn" id="chat-step-btn" onclick="triggerReply()">
+          Tap to send: "Why do I have to pay more than the monthly rent?" →
+        </button>
+        <div class="phone-home-bar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<footer>
+  <div>
+    <div class="footer-logo">Rock<span>Apartments</span></div>
+    <p style="margin-top:8px;font-size:13px;">Premium short-term furnished studios · Amsterdam & Madrid</p>
+  </div>
+  <p>© 2026 Rock Apartments Ltd. All rights reserved.</p>
+</footer>
+
+<script>
+const apartments = {
+  'ams-jordaan':  { name:'The Jordaan Studio',  location:'Jordaan, Amsterdam',  price:2100 },
+  'ams-depijp':   { name:'De Pijp Loft',         location:'De Pijp, Amsterdam',   price:1950 },
+  'mad-retiro':   { name:'Retiro Park Studio',   location:'Retiro, Madrid',        price:1800 },
+  'mad-malasana': { name:'Malasaña Studio',       location:'Malasaña, Madrid',      price:1650 },
+  'rot-goudsesingel': { name:'Goudsesingel 21B',    location:'Rotterdam, Netherlands', price:1850 }
+};
+
+// ── Smooth scroll for all #book links ──
+document.querySelectorAll('a[href="#book"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('book').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+});
+
+// ── City filter ──
+function filterCity(city, btn) {
+  document.querySelectorAll('.city-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.listing-card').forEach(card => {
+    card.classList.toggle('hidden', city !== 'all' && card.dataset.city !== city);
+  });
+}
+
+// ── Pre-select apt from Book Now ──
+function preselectApt(key) {
+  document.getElementById('apt-select').value = key;
+  updateSummary();
+  highlightMini(key);
+}
+
+function highlightMini(key) {
+  document.querySelectorAll('.apartment-mini').forEach(m => m.classList.remove('selected'));
+  const el = document.getElementById('mini-' + key);
+  if (el) el.classList.add('selected');
+}
+
+function updateSummary() {
+  const key = document.getElementById('apt-select') ? document.getElementById('apt-select').value : 'ams-jordaan';
+  const dur = parseInt(document.getElementById('duration') ? document.getElementById('duration').value : 1);
+  const a = apartments[key];
+  const total = a.price * dur;
+  const totalWithDeposit = total + 500;
+  highlightMini(key);
+  const el = document.getElementById('price-summary');
+  if (el) el.innerHTML = `
+    <div class="sum-row"><span>${a.name}</span><span>€${a.price.toLocaleString()}/mo</span></div>
+    <div class="sum-row"><span>Duration</span><span>${dur} month${dur>1?'s':''}</span></div>
+    <div class="sum-row"><span>Service fee</span><span>€0</span></div>
+    <div class="sum-row total"><span>Total</span><span>€${total.toLocaleString()}</span></div>
+  `;
+  // Update pay step
+  const pb = document.getElementById('pay-apt-name');
+  const pt = document.getElementById('pay-total-amt');
+  const ba = document.getElementById('btn-pay-amount');
+  if (pb) pb.textContent = a.name;
+  if (pt) pt.textContent = '€' + totalWithDeposit.toLocaleString();
+  if (ba) ba.textContent = '€' + totalWithDeposit.toLocaleString();
+}
+
+// ── Multi-step checkout ──
+let currentStep = 1;
+function goToStep(step) {
+  const dir = step > currentStep ? 'right' : 'left';
+  const animClass = dir === 'right' ? 'slide-in-right' : 'slide-in-left';
+
+  // hide current
+  document.getElementById('checkout-step-' + currentStep).style.display = 'none';
+
+  // update progress bar
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById('cp' + i);
+    el.classList.remove('active','done');
+    if (i < step) el.classList.add('done');
+    else if (i === step) el.classList.add('active');
+  }
+  // lines
+  document.querySelectorAll('.cp-line').forEach((line, idx) => {
+    line.classList.toggle('done', idx + 1 < step);
+  });
+
+  // show new step
+  currentStep = step;
+  const nextEl = document.getElementById('checkout-step-' + step);
+  nextEl.style.display = 'block';
+  nextEl.classList.remove('slide-in-right','slide-in-left');
+  void nextEl.offsetWidth; // reflow
+  nextEl.classList.add(animClass);
+  updateSummary();
+
+  // scroll form into view
+  document.getElementById('booking-form-container').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function selectPayment(el, method) {
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+  ['card','ideal','sepa'].forEach(m => {
+    const f = document.getElementById('pay-' + m + '-form');
+    if (f) f.style.display = m === method ? 'block' : 'none';
+  });
+}
+
+// ── Submit / confirm ──
+function submitBooking() {
+  const key  = document.getElementById('apt-select').value;
+  const dur  = parseInt(document.getElementById('duration').value);
+  const a    = apartments[key];
+  const fname     = document.getElementById('fname').value || 'Emma';
+  const lname     = document.getElementById('lname').value || 'Johansson';
+  const phone     = document.getElementById('phone').value || '6 12 34 56 78';
+  const dateVal   = document.getElementById('move-in').value;
+  const dateObj   = dateVal ? new Date(dateVal + 'T00:00:00') : new Date('2026-04-01');
+  const dateStr   = dateObj.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  const total     = a.price * dur;
+  const totalWithDeposit = total + 500;
+
+  // hide all steps, show confirmation
+  for (let i = 1; i <= 3; i++) {
+    const s = document.getElementById('checkout-step-' + i);
+    if (s) s.style.display = 'none';
+  }
+  document.getElementById('checkout-progress').style.display = 'none';
+  const conf = document.getElementById('confirmation-view');
+  conf.classList.add('active');
+  conf.classList.add('slide-in-right');
+
+  document.getElementById('conf-apt').textContent   = a.name;
+  document.getElementById('conf-name').textContent  = fname + ' ' + lname;
+  document.getElementById('conf-phone').textContent = '+31 ' + phone;
+  document.getElementById('conf-date').textContent  = dateStr;
+  document.getElementById('conf-dur').textContent   = dur + ' month' + (dur>1?'s':'');
+  document.getElementById('conf-total').textContent = '€' + totalWithDeposit.toLocaleString();
+
+  // SMS fields
+  document.getElementById('sms-name').textContent     = fname;
+  document.getElementById('sms-apt-name').textContent = a.name;
+  document.getElementById('sms-date').textContent     = dateStr;
+  document.getElementById('sms-dur').textContent      = dur + ' month' + (dur>1?'s':'');
+  document.getElementById('sms-total').textContent    = '€' + totalWithDeposit.toLocaleString();
+  const dueDate    = new Date(dateObj.getTime() + 2*86400000);
+  const dueDateStr = dueDate.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  const dueEl = document.getElementById('sms-due-date');
+  if (dueEl) dueEl.textContent = dueDateStr;
+
+  // Trigger phone sequence
+  setTimeout(() => {
+    const badge = document.getElementById('push-badge');
+    badge.classList.add('visible');
+    setTimeout(() => badge.classList.add('hidden'), 3000);
+  }, 1200);
+
+  setTimeout(() => {
+    document.getElementById('phone-overlay').classList.add('active');
+    document.getElementById('phone-wrap').classList.add('visible');
+
+    // MSG 1: typing dots → bubble-1 visible → reader sees it for 4s
+    showTyping('sms-typing', () => {
+      showBubble('sms-bubble-1', () => {
+        // 10s pause — simulating Rocky processing the booking
+        setTimeout(() => {
+          // MSG 2: typing dots → bubble-2 (confirmation + payment link)
+          showTyping('sms-typing-2', () => {
+            showBubble('sms-bubble-2', () => {
+              // Reader has 4s to read msg-2, then the reply prompt appears
+              setTimeout(() => {
+                document.getElementById('chat-step-btn').classList.add('visible');
+                typeIntoInput('sms-input', 'Why do I have to pay more than the monthly rent?');
+              }, 4000);
+            }, 4000); // 4s read time on the payment message
+          });
+        }, 10000); // 10s gap between msg 1 and msg 2
+      }, 4000); // 4s read time on msg 1
+    });
+  }, 1800);
+}
+
+// ── Animated typing into the input field ──
+function typeIntoInput(inputId, text) {
+  const el = document.getElementById(inputId);
+  if (!el) return;
+  el.value = '';
+  let i = 0;
+  const interval = setInterval(() => {
+    el.value += text[i];
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, 38);
+}
+
+// ── Show typing dots, then callback ──
+function showTyping(id, cb, delay) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.add('shown');
+  scrollPhone();
+  const wait = delay || (1400 + Math.random() * 600);
+  setTimeout(() => {
+    el.classList.remove('shown');
+    if (cb) cb();
+  }, wait);
+}
+
+// ── Show bubble, then callback ──
+function showBubble(id, cb, readDelay) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.add('shown');
+  // also show its sender label if present
+  const next = el.nextElementSibling;
+  if (next && next.classList.contains('sms-sender')) {
+    next.style.opacity = '1';
+  }
+  scrollPhone();
+  // Wait for the reader to see the message before proceeding (default 3s)
+  const delay = readDelay !== undefined ? readDelay : 3000;
+  setTimeout(() => { if (cb) cb(); }, delay);
+}
+
+// ── Scroll: only fires once all messages done ──
+let scrollEnabled = false;
+function scrollPhone() {
+  if (!scrollEnabled) return;
+  const body = document.getElementById('sms-body');
+  if (!body) return;
+  setTimeout(() => {
+    body.style.overflowY = 'auto';
+    body.scrollTo({ top: body.scrollHeight, behavior: 'smooth' });
+  }, 50);
+}
+function scrollSmsToBottom() { scrollPhone(); }
+function enableScrollAndReveal() {
+  scrollEnabled = true;
+  const body = document.getElementById('sms-body');
+  if (!body) return;
+  body.style.overflow = 'auto';
+  setTimeout(() => {
+    body.scrollTo({ top: body.scrollHeight, behavior: 'smooth' });
+  }, 200);
+}
+
+// ── Tenant reply ──
+let replyTriggered = false;
+function triggerReply() {
+  if (replyTriggered) return;
+  replyTriggered = true;
+  document.getElementById('chat-step-btn').classList.remove('visible');
+  document.getElementById('sms-input').value = '';
+
+  setTimeout(() => {
+    // Emma's outgoing message — short read time before Rocky starts typing
+    showBubble('sms-bubble-3', () => {
+      showTyping('sms-typing-3', () => {
+        showBubble('sms-bubble-4', enableScrollAndReveal, 0);
+      }, 2500);
+    }, 1500); // 1.5s before Rocky starts typing
+  }, 300);
+}
+
+function dismissPhone() {
+  document.getElementById('phone-wrap').classList.remove('visible');
+  document.getElementById('phone-overlay').classList.remove('active');
+}
+
+function resetForm() {
+  // reset steps
+  currentStep = 1;
+  for (let i = 1; i <= 3; i++) {
+    const s = document.getElementById('checkout-step-' + i);
+    if (s) s.style.display = i === 1 ? 'block' : 'none';
+    const cp = document.getElementById('cp' + i);
+    if (cp) { cp.classList.remove('active','done'); if(i===1) cp.classList.add('active'); }
+  }
+  document.querySelectorAll('.cp-line').forEach(l => l.classList.remove('done'));
+  const prog = document.getElementById('checkout-progress');
+  if (prog) prog.style.display = 'flex';
+
+  // reset confirmation
+  const conf = document.getElementById('confirmation-view');
+  conf.classList.remove('active','slide-in-right');
+
+  // reset phone
+  dismissPhone();
+  ['sms-typing','sms-typing-2','sms-typing-3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('shown');
+  });
+  ['sms-bubble-1','sms-bubble-2','sms-bubble-3','sms-bubble-4'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('shown');
+  });
+  const s4 = document.getElementById('sms-sender-4');
+  if (s4) s4.style.opacity = '0';
+  replyTriggered = false;
+  scrollEnabled = false;
+  const inp = document.getElementById('sms-input');
+  if (inp) inp.value = '';
+  const btn = document.getElementById('chat-step-btn');
+  if (btn) btn.classList.remove('visible');
+  const body = document.getElementById('sms-body'); if(body){ body.style.overflowY='hidden'; body.scrollTop=0; }
+  const badge = document.getElementById('push-badge');
+  if (badge) badge.classList.remove('visible','hidden');
+}
+
+// Init
+document.getElementById('apt-select').value = 'rot-goudsesingel';
+updateSummary();
+highlightMini('rot-goudsesingel');
+</script>
+</body>
+</html>
